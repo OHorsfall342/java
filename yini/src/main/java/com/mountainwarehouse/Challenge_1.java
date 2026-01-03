@@ -10,7 +10,12 @@ public class Challenge_1 {
 	 * @return Return the price including tax.
 	 */
 	public static double Add_Tax(double nonTaxAmount, double taxRate) {
-		throw new RuntimeException("Not implemented");
+		Double result = nonTaxAmount + (nonTaxAmount * (taxRate));
+		if (Double.isInfinite(result)) {
+        throw new java.nio.BufferOverflowException();
+    	}
+		return result;
+
 	}
 
 	/**
@@ -24,7 +29,19 @@ public class Challenge_1 {
 	 * @return Returns the price after discount.
 	 */
 	public static double Discount(double currentPrice, double discount) {
-		throw new RuntimeException("Not implemented");
+		if (discount >= 1)
+		{
+			return -1;
+		}
+		if (discount < 0)
+		{
+			return -1;
+		}
+		if (currentPrice < 0)
+		{
+			return -1;
+		}
+		return currentPrice - (currentPrice * discount);
 	}
 
 	/**
@@ -37,7 +54,13 @@ public class Challenge_1 {
 	 * @return Returns total value of goods
 	 */
 	public static double Buy_One_Get_One_Half_Price(double item1, double item2) {
-		throw new RuntimeException("Not implemented");
+		if (item1 > item2)
+		{
+			return item1 + (item2 / 2.0);
+		}
+		else{
+			return item2 + (item1 / 2.0);
+		}
 	}
 
 	/**
@@ -47,7 +70,12 @@ public class Challenge_1 {
 	 * @return Returns the total value of goods.
 	 */
 	public static double Calculate_Total_Cost(double[] amounts) {
-		throw new RuntimeException("Not implemented");
+		double total = 0.0;
+		for (int i = 0; i < amounts.length; i++)
+		{
+			total += amounts[i];
+		}
+		return total;
 	}
 
 }

@@ -16,12 +16,18 @@ public class Challenge_2 {
      * @return Return the minimum value in the list.
      */
     public static int returnSmallestValueInArray(int[] numbers) {
-        int min = Integer.MIN_VALUE;
-        for (int i = 0; i > numbers.length; i++) {
-            if (min < numbers[i]) {
+
+        if (numbers.length == 0)
+        {
+            return 0;
+        }
+
+        int min = numbers[0];
+        for (int i = 0; i < numbers.length; i++) {
+            if (min > numbers[i]) {
                 min = numbers[i];
             }
         }
-        return 1;
+        return min;
     }
 }

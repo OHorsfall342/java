@@ -20,12 +20,40 @@ public class Challenge_3 {
     public static String CalculateBestBranch(SalesItem[] sales) {
         HashMap<String, Double> branchSales = new HashMap<String, Double>();
 
+        for (int i = 0; i < sales.length; i++)
+        {
+            if (branchSales.keySet().contains(sales[i].Branch))
+            {
+                branchSales.put(sales[i].Branch, sales[i].TotalSales + branchSales.get(sales[i].Branch));
+
+            }
+            else
+            {
+                branchSales.put(sales[i].Branch, sales[i].TotalSales);
+            }
+            
+        }
         // TODO: Add branch sales to Hash Map
 
+
+        Double max = 0.0;
+        String branch = "";
+
+        for (String currentBranch : branchSales.keySet())
+        {
+            Double currentSales = branchSales.get(currentBranch);
+            if (currentSales > max)
+            {
+                max = currentSales;
+                branch = currentBranch;
+            }
+
+        }
         // TODO: Sort/get entry with highest sales value
 
+
+        return branch;
         // TODO: Return branch
 
-        return "";
     }
 }

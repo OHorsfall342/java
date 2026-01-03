@@ -25,22 +25,24 @@ public class Challenge_4 {
 	 * @return Total stamp duty
 	 */
 	public static int StampDuty(int propertyPrice) {
-		if (propertyPrice <= 300001)
+		if (propertyPrice <= 300000)
 			return 0;
 
 		int startingValueForTax = propertyPrice;
 		int tax = 0;
 
 		if (startingValueForTax > 1500000) {
-			throw new RuntimeException("Not implemented");
+			tax += (int) Math.round((startingValueForTax - 1500001)*0.12);
+			startingValueForTax = 1500000;
 		}
 
 		if (startingValueForTax > 925000) {
-			throw new RuntimeException("Not implemented");
+			tax += (int) Math.round((startingValueForTax - 925001)*0.1);
+			startingValueForTax = 925000;
 		}
 
 		if (startingValueForTax > 300000) {
-			throw new RuntimeException("Not implemented");
+			tax += (int) Math.round((startingValueForTax - 300001)*0.05);
 		}
 
 		return tax;
